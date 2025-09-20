@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Gourmet</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">Gourmet<span>.</span></a>
+    <nav class="navbar">
+      <a href="#home">Accueil</a>
+      <a href="#about">À propos</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn">Réserver</a>
+
+    <!-- HAMBURGER -->
+    <div class="menu-toggle" id="menu-toggle">
+      <i class='bx bx-menu'></i>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Bienvenue chez <span>Gourmet</span></h1>
+      <p>Un voyage culinaire unique avec des saveurs inoubliables.</p>
+      <a href="#menu" class="btn">Découvrir le Menu</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="about-text">
+      <h2>À propos de nous</h2>
+      <p>Notre restaurant propose une cuisine raffinée inspirée de recettes traditionnelles et modernes. Une ambiance chaleureuse pour partager des moments inoubliables.</p>
+    </div>
+    <div class="about-img">
+      <img src="new-york-restaurant.jpg" alt="Notre Restaurant" loading="lazy">
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu">
+    <h2>Notre Menu</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="Pâtes Fraîches.jpg" alt="Pâtes" loading="lazy">
+        <h3>Pâtes Fraîches</h3>
+        <p>Pâtes maison servies avec une sauce italienne authentique.</p>
+        <span>15 €</span>
+      </div>
+      <div class="card">
+        <img src="Pizza.jpg" alt="Pizza" loading="lazy">
+        <h3>Pizza Gourmet</h3>
+        <p>Pizza cuite au feu de bois avec des ingrédients frais.</p>
+        <span>12 €</span>
+      </div>
+      <div class="card">
+        <img src="Steak Grillé.jpg" alt="Steak" loading="lazy">
+        <h3>Steak Grillé</h3>
+        <p>Steak tendre accompagné de légumes de saison.</p>
+        <span>20 €</span>
+      </div>
+      <div class="card">
+        <img src="Dessert.jpg" alt="Dessert" loading="lazy">
+        <h3>Desserts Maison</h3>
+        <p>Douceurs sucrées préparées chaque jour avec passion.</p>
+        <span>8 €</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery">
+    <h2>Notre Galerie</h2>
+    <div class="gallery-grid">
+      <img src="sall_restaurant.jpg" alt="Salle du restaurant" loading="lazy">
+      <img src="platting.jpg" alt="Plat raffiné" loading="lazy">
+      <img src="mulled-wine.jpg" alt="Vin rouge" loading="lazy">
+      <img src="people_1920.jpg" alt="Notre chef" loading="lazy">
+      <img src="drinking.jpg" alt="Bar moderne" loading="lazy">
+      <img src="coffee_1920.jpg" alt="Café" loading="lazy">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Réservez une Table</h2>
+    <form name ="reservation" methode="POST" data-netlify="true">
+      <input type="text" placeholder="Votre Nom" required>
+      <input type="email" placeholder="Votre Email" required>
+      <input type="text" placeholder="Nombre de personnes" required>
+      <textarea placeholder="Message (optionnel)"></textarea>
+      <button type="submit" class="btn">Réserver</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Gourmet. Tous droits réservés.</p>
+    <div class="socials">
+      <a href="#"><i class='bx bxl-facebook'></i></a>
+      <a href="#"><i class='bx bxl-instagram'></i></a>
+      <a href="#"><i class='bx bxl-twitter'></i></a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Intersection Observer (animations scroll)
+    document.addEventListener("DOMContentLoaded", () => {
+      const options = { threshold: 0.2 };
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, options);
+
+      document.querySelectorAll(".about-text, .about-img").forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Navbar toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navbar = document.querySelector('.navbar');
+
+    menuToggle.addEventListener('click', () => {
+      navbar.classList.toggle('active');
+      menuToggle.querySelector('i').classList.toggle('bx-x');
+    });
+
+    // Fermer le menu quand on clique sur un lien
+    document.querySelectorAll('.navbar a').forEach(link => {
+      link.addEventListener('click', () => {
+        navbar.classList.remove('active');
+        menuToggle.querySelector('i').classList.remove('bx-x');
+      });
+    });
+  </script>
+
+</body>
+</html>
